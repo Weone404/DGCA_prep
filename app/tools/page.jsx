@@ -12,6 +12,29 @@ import {
   Scale,
   TowerControl,
 } from 'lucide-react'
+import JsonLd from '@/components/JsonLd'
+import { getWebPageSchema } from '@/lib/public-schema'
+
+export const metadata = {
+  title: 'Aviation Tools for Pilots & Aviation Students',
+  description: 'Explore aviation calculators and planning tools for pilot training, weather, navigation and performance.',
+  alternates: { canonical: 'https://www.dgcaexam.com/tools' },
+  openGraph: {
+    title: 'Aviation Tools for Pilots & Aviation Students',
+    description: 'Explore aviation calculators and planning tools for pilot training, weather, navigation and performance.',
+    url: 'https://www.dgcaexam.com/tools',
+    siteName: 'DGCAExam.com',
+    locale: 'en_IN',
+    type: 'website',
+    images: ['/og-image.jpg'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Aviation Tools for Pilots & Aviation Students',
+    description: 'Explore aviation calculators and planning tools for pilot training, weather, navigation and performance.',
+    images: ['/og-image.jpg'],
+  },
+}
 
 const tools = [
   { id: 'ai-doubt-chat', title: 'AI Doubt Chat', icon: MessageSquareText, href: '/ai-doubt-chat' },
@@ -58,8 +81,16 @@ function ToolCard({ tool }) {
 }
 
 export default function ToolsPage() {
+  const schema = getWebPageSchema({
+    path: '/tools',
+    name: 'Aviation Tools for Pilots & Aviation Students',
+    description: 'Explore aviation calculators and planning tools for pilot training, weather, navigation and performance.',
+    breadcrumbItems: [['Home', '/'], ['Aviation Tools', '/tools']],
+  })
+
   return (
     <AppShell title="Tools">
+      <JsonLd id="tools-webpage-schema" schema={schema} />
       <div>
         <div className="mb-6">
           <h1 className="font-display text-2xl font-bold text-ink">Tools</h1>

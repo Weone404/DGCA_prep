@@ -4,6 +4,7 @@ import { AuthProvider } from '@/lib/auth-context'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import ChunkErrorReload from '@/components/ChunkErrorReload'
 import DeferredTools from '@/components/DeferredTools'
+import JsonLd from '@/components/JsonLd'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -19,13 +20,13 @@ const poppins = Poppins({
 
 export const metadata = {
   metadataBase: new URL('https://www.dgcaexam.com'),
-  title: 'DGCA Exam Preparation | CPL & ATPL Ground Classes',
-  description: 'DGCA exam preparation made easy — live CPL & ATPL ground classes, subject-wise mock tests, and AI-powered doubt solving. Start learning free today.',
+  title: 'DGCAExam.com | DGCA Exam Preparation',
+  description: 'Prepare for DGCA examinations with free practice questions, subject-wise preparation and mock tests, plus premium study notes and personalized lectures.',
   openGraph: {
-    title: 'DGCA Exam Preparation | CPL & ATPL Ground Classes',
-    description: 'DGCA exam preparation made easy — live CPL & ATPL ground classes, subject-wise mock tests, and AI-powered doubt solving. Start learning free today.',
+    title: 'DGCAExam.com | DGCA Exam Preparation',
+    description: 'Prepare for DGCA examinations with free practice questions, subject-wise preparation and mock tests, plus premium study notes and personalized lectures.',
     url: 'https://www.dgcaexam.com',
-    siteName: 'DGCA Exam Prep',
+    siteName: 'DGCAExam.com',
     images: [
       {
         url: '/og-image.jpg',
@@ -34,13 +35,13 @@ export const metadata = {
         alt: 'DGCA Exam Prep for CPL and ATPL ground classes',
       },
     ],
-    locale: 'en_US',
+    locale: 'en_IN',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'DGCA Exam Preparation | CPL & ATPL Ground Classes',
-    description: 'DGCA exam preparation made easy — live CPL & ATPL ground classes, subject-wise mock tests, and AI-powered doubt solving. Start learning free today.',
+    title: 'DGCAExam.com | DGCA Exam Preparation',
+    description: 'Prepare for DGCA examinations with free practice questions, subject-wise preparation and mock tests, plus premium study notes and personalized lectures.',
     images: ['/og-image.jpg'],
   },
   icons: {
@@ -54,11 +55,33 @@ export const metadata = {
 
 const organizationJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'EducationalOrganization',
-  name: 'We One Aviation',
-  url: 'https://www.dgcaexam.com',
-  logo: 'https://www.dgcaexam.com/Logo.webp',
-  description: 'Online DGCA exam preparation platform offering live classes, subject-wise tests, mock tests, and study resources for aspiring commercial pilots.',
+  '@graph': [
+    {
+      '@type': 'EducationalOrganization',
+      '@id': 'https://www.dgcaexam.com/#organization',
+      name: 'DGCAExam.com',
+      alternateName: 'DGCA Exam Prep',
+      url: 'https://www.dgcaexam.com/',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://www.dgcaexam.com/Logo.webp',
+      },
+      description: 'DGCAExam.com is an online examination preparation platform for aviation students in India, providing free examination practice and optional premium study notes and personalized lectures.',
+      areaServed: {
+        '@type': 'Country',
+        name: 'India',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://www.dgcaexam.com/#website',
+      url: 'https://www.dgcaexam.com/',
+      name: 'DGCAExam.com',
+      description: 'Free DGCA examination practice and aviation education resources.',
+      inLanguage: 'en-IN',
+      publisher: { '@id': 'https://www.dgcaexam.com/#organization' },
+    },
+  ],
 }
 
 export default function RootLayout({ children }) {
@@ -71,7 +94,7 @@ export default function RootLayout({ children }) {
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="msvalidate.01" content="1F7C41B04CBE48AC2023CD67D73ABC2F" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
+        <JsonLd id="organization-website-schema" schema={organizationJsonLd} />
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWTTZQ65"></script>
         <script dangerouslySetInnerHTML={{
           __html: `

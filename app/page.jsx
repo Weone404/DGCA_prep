@@ -1,39 +1,60 @@
-'use client'
+import DashboardPage from './dashboard/page'
+import JsonLd from '@/components/JsonLd'
 
-import Link from 'next/link'
-import { useEffect } from 'react'
-import { useRouter } from 'next/navigation'
-import { useAuth } from '@/lib/auth-context'
+export const metadata = {
+  title: 'DGCA Exam Preparation – Free Practice & Mock Tests',
+  description:
+    'Prepare for DGCA exams online with free practice questions, subject-wise preparation and mock tests. Access premium study notes and personalized lectures.',
+  alternates: {
+    canonical: 'https://www.dgcaexam.com/',
+  },
+  openGraph: {
+    title: 'DGCA Exam Preparation – Free Practice & Mock Tests',
+    description:
+      'Prepare for DGCA exams online with free practice questions, subject-wise preparation and mock tests. Access premium study notes and personalized lectures.',
+    url: 'https://www.dgcaexam.com/',
+    siteName: 'DGCAExam.com',
+    images: [
+      {
+        url: '/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'DGCAExam.com DGCA exam preparation',
+      },
+    ],
+    locale: 'en_IN',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'DGCA Exam Preparation – Free Practice & Mock Tests',
+    description:
+      'Prepare for DGCA exams online with free practice questions, subject-wise preparation and mock tests. Access premium study notes and personalized lectures.',
+    images: ['/og-image.jpg'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+}
 
 export default function Home() {
-  const router = useRouter()
-  const { user } = useAuth()
-
-  useEffect(() => {
-    if (user) router.replace('/dashboard')
-  }, [router, user])
-
-  if (user) return null
+  const homepageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': 'https://www.dgcaexam.com/#webpage',
+    url: 'https://www.dgcaexam.com/',
+    name: 'DGCA Exam Preparation – Free Practice & Mock Tests',
+    description: 'Prepare for DGCA exams online with free practice questions, subject-wise preparation and mock tests.',
+    isPartOf: { '@id': 'https://www.dgcaexam.com/#website' },
+    about: { '@id': 'https://www.dgcaexam.com/#organization' },
+    inLanguage: 'en-IN',
+  }
 
   return (
-    <main className="min-h-screen bg-canvas px-6 py-16 text-ink">
-      <div className="mx-auto max-w-4xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">We One Aviation</p>
-        <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight sm:text-5xl">
-          DGCA Exam Preparation - Live Classes, Mock Tests &amp; Study Resources
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">
-          Build your aviation career with focused ground training, practice and study support.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-4">
-          <Link href="/register" prefetch={false} className="rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white">
-            Create account
-          </Link>
-          <Link href="/about-dgca" prefetch={false} className="rounded-xl border border-line px-5 py-3 text-sm font-semibold text-ink">
-            Explore DGCA exam guide
-          </Link>
-        </div>
-      </div>
-    </main>
+    <>
+      <JsonLd id="homepage-schema" schema={homepageSchema} />
+      <DashboardPage />
+    </>
   )
 }

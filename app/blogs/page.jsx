@@ -6,7 +6,7 @@ import { blogListingSchema } from '@/lib/blog-schema'
 import { SITE_URL, blogPosts, categoryList, getCategory } from '@/lib/blogs'
 
 export const metadata = {
-  title: 'DGCA Exam & Pilot Career Blog | We One Aviation',
+  title: 'DGCA Exam Guides, Preparation Tips & Aviation Articles',
   description:
     'In-depth, sourced guides to DGCA CPL and ATPL exams, licensing, Class 1 medical, RTR(A), training cost and pilot salaries in India. Written by DGCA ground instructors.',
   keywords: [

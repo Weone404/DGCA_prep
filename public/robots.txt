@@ -2,97 +2,211 @@
 
 User-agent: *
 Allow: /
+Allow: /_next/static/
+Allow: /_next/image/
+Allow: /og-image.jpg
+Allow: /Logo.webp
+Allow: /favicon.ico
+Allow: /icon.png
+Allow: /apple-icon.png
 Disallow: /api/
 Disallow: /dashboard
 Disallow: /my-progress
 Disallow: /profile
 Disallow: /teacher
 Disallow: /class-test
-Disallow: /subject-tests
+Disallow: /subject-tests/
+Disallow: /courses/elp/
+Disallow: /rtr-1/test
+Disallow: /rtr-practice/
 Disallow: /live-classes
 Disallow: /lectures
-Disallow: /mock-tests
 Disallow: /resources
-Disallow: /student-visa
-Disallow: /student-education-loan
-Disallow: /flying-training-license
+Disallow: /ai-doubt-chat
 Disallow: /login
 Disallow: /register
 
-# --- AI answer engines and model crawlers ---
+User-agent: OAI-SearchBot
+Allow: /
+Allow: /_next/static/
+Allow: /_next/image/
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /my-progress
+Disallow: /profile
+Disallow: /teacher
+Disallow: /class-test
+Disallow: /subject-tests/
+Disallow: /courses/elp/
+Disallow: /rtr-1/test
+Disallow: /rtr-practice/
+Disallow: /live-classes
+Disallow: /lectures
+Disallow: /resources
+Disallow: /ai-doubt-chat
+Disallow: /login
+Disallow: /register
+
+User-agent: ChatGPT-User
+Allow: /
+Allow: /_next/static/
+Allow: /_next/image/
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /my-progress
+Disallow: /profile
+Disallow: /teacher
+Disallow: /class-test
+Disallow: /subject-tests/
+Disallow: /courses/elp/
+Disallow: /rtr-1/test
+Disallow: /rtr-practice/
+Disallow: /live-classes
+Disallow: /lectures
+Disallow: /resources
+Disallow: /ai-doubt-chat
+Disallow: /login
+Disallow: /register
+
+User-agent: Claude-SearchBot
+Allow: /
+Allow: /_next/static/
+Allow: /_next/image/
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /my-progress
+Disallow: /profile
+Disallow: /teacher
+Disallow: /class-test
+Disallow: /subject-tests/
+Disallow: /courses/elp/
+Disallow: /rtr-1/test
+Disallow: /rtr-practice/
+Disallow: /live-classes
+Disallow: /lectures
+Disallow: /resources
+Disallow: /ai-doubt-chat
+Disallow: /login
+Disallow: /register
+
+User-agent: Claude-User
+Allow: /
+Allow: /_next/static/
+Allow: /_next/image/
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /my-progress
+Disallow: /profile
+Disallow: /teacher
+Disallow: /class-test
+Disallow: /subject-tests/
+Disallow: /courses/elp/
+Disallow: /rtr-1/test
+Disallow: /rtr-practice/
+Disallow: /live-classes
+Disallow: /lectures
+Disallow: /resources
+Disallow: /ai-doubt-chat
+Disallow: /login
+Disallow: /register
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /_next/static/
+Allow: /_next/image/
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /my-progress
+Disallow: /profile
+Disallow: /teacher
+Disallow: /class-test
+Disallow: /subject-tests/
+Disallow: /courses/elp/
+Disallow: /rtr-1/test
+Disallow: /rtr-practice/
+Disallow: /live-classes
+Disallow: /lectures
+Disallow: /resources
+Disallow: /ai-doubt-chat
+Disallow: /login
+Disallow: /register
+
+User-agent: Perplexity-User
+Allow: /
+Allow: /_next/static/
+Allow: /_next/image/
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /my-progress
+Disallow: /profile
+Disallow: /teacher
+Disallow: /class-test
+Disallow: /subject-tests/
+Disallow: /courses/elp/
+Disallow: /rtr-1/test
+Disallow: /rtr-practice/
+Disallow: /live-classes
+Disallow: /lectures
+Disallow: /resources
+Disallow: /ai-doubt-chat
+Disallow: /login
+Disallow: /register
 
 User-agent: GPTBot
 Allow: /
 Disallow: /api/
 Disallow: /dashboard
+Disallow: /my-progress
 Disallow: /profile
 Disallow: /teacher
-
-User-agent: OAI-SearchBot
-Allow: /
-Disallow: /api/
-
-User-agent: ChatGPT-User
-Allow: /
-Disallow: /api/
+Disallow: /class-test
+Disallow: /subject-tests/
+Disallow: /courses/elp/
+Disallow: /rtr-1/test
+Disallow: /rtr-practice/
+Disallow: /live-classes
+Disallow: /lectures
+Disallow: /resources
+Disallow: /ai-doubt-chat
+Disallow: /login
+Disallow: /register
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /api/
 Disallow: /dashboard
+Disallow: /my-progress
 Disallow: /profile
 Disallow: /teacher
-
-User-agent: Claude-User
-Allow: /
-Disallow: /api/
-
-User-agent: Claude-SearchBot
-Allow: /
-Disallow: /api/
-
-User-agent: PerplexityBot
-Allow: /
-Disallow: /api/
-
-User-agent: Perplexity-User
-Allow: /
-Disallow: /api/
+Disallow: /class-test
+Disallow: /subject-tests/
+Disallow: /courses/elp/
+Disallow: /rtr-1/test
+Disallow: /rtr-practice/
+Disallow: /live-classes
+Disallow: /lectures
+Disallow: /resources
+Disallow: /ai-doubt-chat
+Disallow: /login
+Disallow: /register
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /api/
-
-User-agent: Applebot
-Allow: /
-Disallow: /api/
-
-User-agent: Applebot-Extended
-Allow: /
-Disallow: /api/
-
-User-agent: CCBot
-Allow: /
-Disallow: /api/
-
-User-agent: Bytespider
-Allow: /
-Disallow: /api/
-
-User-agent: Amazonbot
-Allow: /
-Disallow: /api/
-
-User-agent: meta-externalagent
-Allow: /
-Disallow: /api/
-
-User-agent: cohere-ai
-Allow: /
-Disallow: /api/
-
-User-agent: Diffbot
-Allow: /
-Disallow: /api/
+Disallow: /dashboard
+Disallow: /my-progress
+Disallow: /profile
+Disallow: /teacher
+Disallow: /class-test
+Disallow: /subject-tests/
+Disallow: /courses/elp/
+Disallow: /rtr-1/test
+Disallow: /rtr-practice/
+Disallow: /live-classes
+Disallow: /lectures
+Disallow: /resources
+Disallow: /ai-doubt-chat
+Disallow: /login
+Disallow: /register
 
 Sitemap: https://www.dgcaexam.com/sitemap.xml

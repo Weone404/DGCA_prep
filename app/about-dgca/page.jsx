@@ -1,10 +1,12 @@
 import AppShell from '@/components/AppShell'
+import JsonLd from '@/components/JsonLd'
 
 export const dynamic = 'force-dynamic'
 
 export const metadata = {
   title: 'DGCA Exam Guide for Aspiring Commercial Pilots | We One Aviation',
   description: 'Learn what the DGCA exam covers, who should take it, and why it matters for a Commercial Pilot License in India.',
+  alternates: { canonical: 'https://www.dgcaexam.com/about-dgca' },
   keywords: ['DGCA exam', 'DGCA CPL', 'Commercial Pilot License India', 'Air Navigation', 'Air Regulations', 'Meteorology'],
   openGraph: {
     title: 'DGCA Exam Guide for Aspiring Commercial Pilots | We One Aviation',
@@ -23,23 +25,29 @@ export const metadata = {
   },
 }
 
-const courseJsonLd = {
+const aboutPageSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Course',
-  name: 'DGCA Exam Preparation Guide',
-  description: 'A guide to DGCA exam subjects, aviation navigation, meteorology, regulations, aircraft systems, and preparation for aspiring commercial pilots.',
+  '@type': 'WebPage',
+  '@id': 'https://www.dgcaexam.com/about-dgca#webpage',
   url: 'https://www.dgcaexam.com/about-dgca',
-  provider: {
-    '@type': 'EducationalOrganization',
-    name: 'We One Aviation',
-    url: 'https://www.dgcaexam.com',
+  name: 'DGCA Exam Preparation Guide for Aspiring Commercial Pilots',
+  description: 'Learn what the DGCA exam covers, who should take it, subject areas and preparation approaches.',
+  isPartOf: { '@id': 'https://www.dgcaexam.com/#website' },
+  about: { '@id': 'https://www.dgcaexam.com/#organization' },
+  inLanguage: 'en-IN',
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.dgcaexam.com/' },
+      { '@type': 'ListItem', position: 2, name: 'DGCA Exam Guide', item: 'https://www.dgcaexam.com/about-dgca' },
+    ],
   },
 }
 
 export default function AboutDgcaPage() {
   return (
     <AppShell title="About DGCA">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }} />
+      <JsonLd id="about-dgca-schema" schema={aboutPageSchema} />
       <article className="about-dgca-content mx-auto max-w-4xl py-4 text-slate-900 dark:text-slate-100">
         <header className="border-b border-line pb-8 dark:border-slate-700">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">Pilot training in India</p>

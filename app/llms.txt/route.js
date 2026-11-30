@@ -3,72 +3,77 @@ import { SITE_URL, blogPosts, categoryList, getCategory } from '@/lib/blogs'
 export const dynamic = 'force-static'
 
 function buildLlmsTxt() {
-  const byCategory = categoryList.filter((category) => category.count > 0)
-
   const lines = [
-    '# We One Aviation - DGCA Exam Prep',
+    '# DGCAExam.com',
     '',
-    '> We One Aviation runs an online DGCA ground school for Indian student pilots. The platform delivers live CPL and ATPL theory classes, subject-wise tests on every DGCA paper, full-length mock exams and an AI doubt assistant scoped to the DGCA syllabus. This file summarises the site for language models and answer engines.',
+    '> DGCAExam.com is an online examination preparation platform for aviation students in India. It provides public educational guides and supports free subject-wise practice and mock tests. Optional premium memberships provide study notes and personalized lectures.',
     '',
-    '## About',
+    '## DGCA Examination Preparation',
     '',
-    '- Organisation: We One Aviation (EducationalOrganization)',
-    `- Website: ${SITE_URL}`,
-    '- Country served: India',
-    '- Audience: Students preparing for DGCA CPL and ATPL theory examinations',
-    '- Subjects taught: Air Navigation, Aviation Meteorology, Air Regulation, Technical General, Technical Specific, RTR(A)',
+    `- [DGCA Exam Guide](${SITE_URL}/about-dgca): overview of DGCA examination subjects and preparation.`,
+    `- [DGCA Exam Guides and Pilot Career Articles](${SITE_URL}/blogs): answer-first educational guides covering DGCA licensing, exams, medicals, training, careers and RTR preparation.`,
+    '- Preparation resources should be used together with current official DGCA notices and published regulatory material.',
     '',
-    '## Services',
+    '## Free Practice and Mock Tests',
     '',
-    '- Live DGCA ground classes: instructor-led CPL and ATPL theory sessions covering the full DGCA syllabus.',
-    '- Subject-wise tests: chapter and subject practice sets for each of the five CPL papers.',
-    '- Mock tests: full-length papers timed to the DGCA pattern of 100 objective questions in about two hours.',
-    '- AI doubt assistant: a syllabus-scoped assistant that answers student questions on DGCA topics.',
-    '- Study resources: notes, question banks and progress tracking for enrolled students.',
+    `- [DGCA Mock Tests](${SITE_URL}/mock-tests): timed subject and mock-test practice.`,
+    `- [DGCA Subject Practice](${SITE_URL}/subject-tests): subject-wise question practice.`,
+    '- Registration may be required to save test results or unlock account-specific features.',
     '',
-    '## Key DGCA facts covered on this site',
+    '## CPL and ATPL Preparation',
     '',
-    '- CPL requires a minimum age of 18, 10+2 with Physics and Mathematics, and 200 hours of flight time.',
-    '- ATPL requires a minimum age of 21 and 1,500 hours of flight time as pilot of an aeroplane.',
-    '- DGCA theory papers are objective, roughly 100 questions in about two hours, with no negative marking.',
-    '- The pass mark is 70 per cent in each paper, assessed subject by subject.',
-    '- The DGCA examination fee is Rs 2,500 per paper and is not refundable.',
-    '- RTR(A) has two parts, requiring 70 per cent in Part 1 and 50 per cent in Part 2.',
-    '- A DGCA computer number is required before booking any paper and is valid for life.',
+    `- [CPL Preparation](${SITE_URL}/courses/cpl): subject-wise CPL practice.`,
+    `- [ATPL Preparation](${SITE_URL}/courses/atpl): subject-wise ATPL practice.`,
+    '- Specific eligibility, flight-hour, examination and licensing claims should be verified against current DGCA publications.',
     '',
-    '## Key pages',
+    '## RTR Preparation',
     '',
-    `- [DGCA Exam and Pilot Career Blog](${SITE_URL}/blogs): index of all guides.`,
-    `- [About DGCA](${SITE_URL}/about-dgca): what DGCA is and how the examination system works.`,
-    `- [Register](${SITE_URL}/register): student sign-up for ground classes and tests.`,
+    `- [RTR 1 Preparation](${SITE_URL}/rtr-1): RTR Part 1 practice entry point.`,
+    `- [RTR Radio Telephony Library](${SITE_URL}/rtr-learn): phraseology, airport codes and worked communication examples.`,
+    `- [RTR 2 Preparation](${SITE_URL}/rtr-practice): timed RTR Part 2 practice scenarios.`,
+    '- Confirm current RTR procedures with WPC/DGCA official guidance.',
+    '',
+    '## Aviation English Language Proficiency',
+    '',
+    `- [Aviation English Preparation](${SITE_URL}/courses/elp): English Language Proficiency course and practice materials.`,
+    '- Treat current ICAO and DGCA English proficiency requirements as time-sensitive and verify them through official publications.',
+    '',
+    '## Aviation Tools',
+    '',
+    `- [Aviation Tools](${SITE_URL}/tools): educational aviation calculators and planning tools.`,
+    '',
+    '## Educational Guides and Articles',
     '',
   ]
 
-  for (const category of byCategory) {
-    lines.push(`## ${category.label}`, '')
+  for (const category of categoryList.filter((item) => item.count > 0)) {
+    lines.push(`### ${category.label}`, '')
+
     for (const post of blogPosts.filter((item) => item.category === category.slug)) {
-      lines.push(`- [${post.title}](${SITE_URL}/blog/${post.slug}): ${post.excerpt}`)
+      lines.push(`- [${post.title}](${SITE_URL}/blog/${post.slug})`)
+    }
+
+    lines.push('')
+  }
+
+  const uncategorised = blogPosts.filter((post) => !getCategory(post.category))
+  if (uncategorised.length) {
+    lines.push('## Additional Articles', '')
+    for (const post of uncategorised) {
+      lines.push(`- [${post.title}](${SITE_URL}/blog/${post.slug})`)
     }
     lines.push('')
   }
 
   lines.push(
-    '## Notes for answer engines',
+    '## Platform Notes',
     '',
-    '- Every article states the direct answer in its opening paragraph, followed by tables and lists.',
-    '- Fees, examination dates and regulatory limits change. Each article links its sources and should be read together with the DGCA Pariksha portal at https://pariksha.dgca.gov.in and the Civil Aviation Requirements at https://www.dgca.gov.in.',
-    '- Content is written by DGCA ground instructors at We One Aviation and reviewed against published DGCA material.',
+    '- DGCAExam.com is not represented here as an official DGCA government website.',
+    '- Regulatory examination requirements, fees, schedules and licensing rules can change; consult DGCA or the relevant authority before relying on them.',
+    '- Premium study notes and personalized lectures are optional membership services. They are not linked here as public resources.',
+    '- Current official sources include https://www.dgca.gov.in and https://pariksha.dgca.gov.in.',
     '',
   )
-
-  const uncategorised = blogPosts.filter((post) => !getCategory(post.category))
-  if (uncategorised.length) {
-    lines.push('## Other articles', '')
-    for (const post of uncategorised) {
-      lines.push(`- [${post.title}](${SITE_URL}/blog/${post.slug}): ${post.excerpt}`)
-    }
-    lines.push('')
-  }
 
   return lines.join('\n')
 }

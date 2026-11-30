@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
   const image = `${SITE_URL}${post.coverImage}`
 
   return {
-    title: `${post.title} | We One Aviation`,
+    title: `${post.title} | DGCAExam.com`,
     description: post.excerpt,
     keywords: post.keywords,
     alternates: { canonical: url },
