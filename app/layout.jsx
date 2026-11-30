@@ -70,6 +70,7 @@ export default function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="msvalidate.01" content="1F7C41B04CBE48AC2023CD67D73ABC2F" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWTTZQ65"></script>
         <script dangerouslySetInnerHTML={{
