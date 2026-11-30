@@ -71,6 +71,14 @@ export default function RootLayout({ children }) {
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWTTZQ65"></script>
+        <script dangerouslySetInnerHTML={{
+          __html: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `,
+        }} />
       </head>
       <body className={`${inter.variable} ${poppins.variable} bg-canvas text-ink transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100`}>
         <ChunkErrorReload />
