@@ -20,14 +20,15 @@ export async function generateMetadata({ params }) {
 
   const url = `${SITE_URL}/blog/${post.slug}`
   const image = `${SITE_URL}${post.coverImage}`
+  const metaTitle = post.seoTitle || post.title
 
   return {
-    title: `${post.title} | DGCAExam.com`,
+    title: `${metaTitle} | DGCAExam.com`,
     description: post.excerpt,
     keywords: post.keywords,
     alternates: { canonical: url },
     openGraph: {
-      title: post.title,
+      title: metaTitle,
       description: post.excerpt,
       url,
       siteName: 'DGCA Exam Prep',
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
+      title: metaTitle,
       description: post.excerpt,
       images: [image],
     },
@@ -84,6 +85,49 @@ function WorkedExample({ example, id }) {
       </p>
     </aside>
   )
+}
+
+function validateSectionLink(link) {
+  if (!link || typeof link.label !== 'string' || !link.label.trim() || typeof link.href !== 'string') {
+    throw new Error('Article links must include a label and URL.')
+  }
+
+  const { href } = link
+  if (href !== href.trim() || /[\u0000-\u001f\u007f\\]/.test(href)) {
+    throw new Error(`Article link URL is invalid: ${href}`)
+  }
+
+  if (link.description !== undefined && typeof link.description !== 'string') {
+    throw new Error(`Article link descriptions must be text: ${href}`)
+  }
+
+  if (href.startsWith('/') && !href.startsWith('//')) {
+    let url
+    try {
+      url = new URL(href, SITE_URL)
+    } catch {
+      throw new Error(`Article link URL is invalid: ${href}`)
+    }
+
+    if (url.origin !== new URL(SITE_URL).origin) {
+      throw new Error(`Article links must stay on the site: ${href}`)
+    }
+
+    return { href, internal: true }
+  }
+
+  let url
+  try {
+    url = new URL(href)
+  } catch {
+    throw new Error(`Article link URL is invalid: ${href}`)
+  }
+
+  if (url.protocol !== 'https:' || !url.hostname || url.username || url.password) {
+    throw new Error(`External article links must use HTTPS without credentials: ${href}`)
+  }
+
+  return { href: url.toString(), internal: false }
 }
 
 function BlogSection({ section, index }) {
@@ -172,6 +216,28 @@ function BlogSection({ section, index }) {
         <p className="mt-5 rounded-xl border-l-4 border-brand bg-brand-light px-4 py-3 text-sm leading-6 text-ink dark:bg-slate-800 dark:text-slate-200">
           {section.note}
         </p>
+      )}
+
+      {section.links?.length > 0 && (
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2" aria-label="Related resources">
+          {section.links.map((link) => {
+            const safeLink = validateSectionLink(link)
+            return (
+              <li key={`${safeLink.href}:${link.label}`} className="rounded-xl border border-line bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+                {safeLink.internal ? (
+                  <Link href={safeLink.href} prefetch={false} className="font-semibold text-brand hover:underline">
+                    {link.label}
+                  </Link>
+                ) : (
+                  <a href={safeLink.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">
+                    {link.label}
+                  </a>
+                )}
+                {link.description && <p className="mt-1 text-sm leading-6 text-muted">{link.description}</p>}
+              </li>
+            )
+          })}
+        </ul>
       )}
     </section>
   )
@@ -315,7 +381,8 @@ export default async function BlogPostPage({ params }) {
                 </ul>
                 <p className="mt-4 text-xs leading-5 text-muted">
                   Fees, exam dates and regulatory limits change. Confirm current figures against the DGCA Pariksha
-                  portal and the applicable Civil Aviation Requirements before acting on them. Last reviewed{' '}
+                  portal and the applicable Civil Aviation Requirements before acting on them.{' '}
+                  {post.sourceCheckLabel || 'Last reviewed'}{' '}
                   <time dateTime={post.modifiedDate}>{formatDate(post.modifiedDate)}</time>.
                 </p>
               </section>
